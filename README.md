@@ -1,4 +1,4 @@
-# Algae Bloom Detection Model
+# Algae Bloom Detection | Remote Sensing & ML
 
 **Harmful algal bloom (HAB) detection from satellite multispectral imagery, trained on real
 measured cyanotoxin data — not image heuristics.**
@@ -10,7 +10,9 @@ actually support, and says so plainly when that is less than it first appeared.
 
 ---
 
-## TL;DR
+[Results](#results-honestly) · [Setup](#setup) · [Reproduce the investigation](#reproduce-the-honest-findings) · [Repository layout](#repository-layout)
+
+## Research findings
 
 The pipeline runs end to end and the in-sample cross-validation number looks like a working
 detector (**ROC-AUC 0.76**). It isn't. When tested on **entirely new states the model had never
@@ -226,10 +228,9 @@ data/  logs/  models/        generated at runtime (gitignored)
 
 ---
 
-## Guarantees this project holds itself to
+## Evaluation safeguards and limitations
 
-- **No leakage.** Splits and folds are grouped by station so no lake appears in both train and
-  test; every holdout is asserted to share zero stations with training.
+- **Station separation.** Splits and folds are grouped by station; holdouts are asserted to share zero stations with training. Station grouping alone did not prevent geographic shortcut learning, as the unseen-state experiment demonstrates.
 - **No single-run claims.** Reported numbers are cross-validated or given with a bootstrap CI.
   A holdout is scored exactly once and reported as-is, good or bad.
 - **No proxies for real data.** The CyAN agreement uses real CyAN values, not a re-implementation.
