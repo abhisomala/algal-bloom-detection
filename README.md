@@ -36,6 +36,23 @@ pixels over the small lakes that make up the target.
 
 ---
 
+## The investigation at a glance
+
+```mermaid
+flowchart TD
+  A[Measured microcystin labels] --> C[Match station and date]
+  B[MODIS spectral imagery] --> C
+  C --> D[Mask clouds and extract features]
+  D --> E[Station-grouped cross-validation]
+  D --> F[Unseen-state holdout]
+  E --> G[AUC 0.761]
+  F --> H[AUC 0.512]
+  G --> I[Investigate geographic shortcuts]
+  H --> I
+```
+
+The holdout is the critical result: strong within-distribution validation did not establish a transferable detector.
+
 ## The idea
 
 Chlorophyll tells you there's *algae*; it can't tell you the algae is *toxic*. This project
