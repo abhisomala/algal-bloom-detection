@@ -1,4 +1,6 @@
-# Algae Bloom Detection | Remote Sensing & ML
+# Algal Bloom Detection | Remote Sensing & ML
+
+*Independent research / capstone project · June 2024–April 2025 (original project; subsequent evaluation documented below)*
 
 **Harmful algal bloom (HAB) detection from satellite multispectral imagery, trained on real
 measured cyanotoxin data — not image heuristics.**
@@ -13,6 +15,8 @@ actually support, and says so plainly when that is less than it first appeared.
 [Results](#results-honestly) · [Setup](#setup) · [Reproduce the investigation](#reproduce-the-honest-findings) · [Repository layout](#repository-layout)
 
 ## Research findings
+
+![ROC-AUC comparison: station-grouped CV 0.761, unseen-state holdout 0.512, leave-one-state-out all lakes 0.609. Chance is 0.5.](docs/validation-comparison.svg)
 
 The pipeline runs end to end and the in-sample cross-validation number looks like a working
 detector (**ROC-AUC 0.76**). It isn't. When tested on **entirely new states the model had never
